@@ -1,3 +1,10 @@
+set global long_query_time=3;
+show variables like 'long_query_time';
+service mysql restart
+service mysql stop
+用root启动
+
+
 log-bin [= filename]  把对数据进行修改的所SQL命令(也就是INSERT、UPDATE和DELETE命令)以二进制格式记入日志(二进制变更日志，binary update log)。这种日志的文件名是filename.n或默认的hostname.n，其中n是一个6位数字的整数(日志文件按顺序编号)。
 
 show variables like 'log%';
