@@ -192,3 +192,64 @@ binlog_format=mixed
 　　mysql>use 数据库 
 　　然后使用source命令，后面参数为脚本文件(如这里用到的.sql) 
 　　mysql>source d:wcnc_db.sql
+
+显示数据库所有表
+show table;
+
+show table status;
+
+
+连接超时时间
+  # vi /etc/my.cnf
+
+[mysqld]
+wait_timeout=10
+
+# /etc/init.d/mysql restart
+
+不过这个方法太生硬了，线上服务重启无论如何都应该尽可能避免，看看如何在MySQL命令行里通过SET来设置：
+
+mysql> set global wait_timeout=10;
+
+mysql> show global variables like 'wait_timeout';
++----------------------------+-------+
+| Variable_name              | Value |
++----------------------------+-------+
+| wait_timeout               | 10    |
++----------------------------+-------+
+
+这里一个容易把人搞蒙的地方是如果查询时使用的是show variables的话，会发现设置好像并没有生效，这是因为单纯使用show variables的话就等同于使用的是show session variables，查询的是会话变量，只有使用show global variables，查询的才是全局变量。
+
+
+
+lower_case_file_system：OFF表示大小写敏感，ON表示大小写不敏感。
+lower_case_table_names：0表示敏感，1表示不敏感。
+新建的数据库，注意应跟 现网保持一致。比如 都是 大小写不敏感
+
+
+--修改发现变量为只读变量
+mysql> set global lower_case_table_names=1;
+ERROR 1238 (HY000): Variable 'lower_case_table_names' is a read only variable
+
+修改my.cnf后重启数据库
+lower_case_table_names=1
+
+变量含义解释
+lower_case_file_system：数据库所在的文件系统对文件名大小写敏感度。ON表示大小写不敏感 OFF表示敏感
+lower_case_table_names：表名大小写敏感度
+0表示使用Create语句指定的大小写保存文件
+1表示大小写敏感 文件系统以小写保存
+2表示使用Create语句指定的大小写保存文件，但MySQL会将之转化为小写(?)
+(当Linux设置为2时，错误日志显示[Warning] lower_case_table_names was set to 2, even though your the file system '/home/mysql/master_a/data/' is case sensitive. Now setting lower_case_table_names to 0 to avoid future problems.)
+
+TABLE_NAME ：表名字；
+DATA_LENGTH ： 数据大小；
+INDEX_LENGTH ：索引大小；
+TABLE_ROWS ： 记录数量；
+TABLE_SCHEMA ： 数据库名字；
+ENGINE：所使用的存储引擎；
+information_schema ： 
+是mysql自带的，它提供了访问数据库元数据的方式，元数据是关于数据的数据，
+如数据库名或表名，列的数据类型，或访问权限等。些时候用于表述该信息的其他术语包括“数据词典”和“系统目录”。
+
+一个表占用空间的大小，相当于是 数据大小 + 索引大小；
