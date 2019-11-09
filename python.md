@@ -25,7 +25,8 @@ mysql自带语句：
 select CRC32('40086000000001300')%32;
 
 
-**# python URL编码**
+**## python URL编码**
+
 from urllib import parse
 
 packageList = '{"packageInfos":[%s]}' % packageInfos
