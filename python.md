@@ -9,6 +9,30 @@ print(short_uuid)
 
 str(uuid.uuid1()).replace("-","")
 
+python中获取uuid：
+
+def uuid1():
+ 
+    return str(uuid.uuid1()).replace("-","")
+
+a = str(uuid.uuid1()).replace("-","")
+1.  uuid.uuid1([node[, clock_seq]]) -- 基于时间戳
+由 MAC 地址（主机物理地址）、当前时间戳、随机数生成。可以保证全球范围内的唯一性， 
+但 MAC 的使用同时带来安全性问题，局域网中可以使用 IP 来代替MAC。
+该函数两个参数, 如果 node 参数未指定, 系统将会自动调用 getnode() 函数来获取主机的硬件地址. 如果 clock_seq  参数未指定系统会使用一个随机产生的14位序列号来代替.
+注意： uuid1() 返回的不是普通的字符串，而是一个 uuid 对象，其内含有丰富的成员函数和变量。
+2.  uuid.uuid2() -- 基于分布式计算环境DCE（Python中没有这个函数）
+算法与uuid1相同，不同的是把时间戳的前 4 位置换为 POSIX 的 UID。 
+实际中很少用到该方法。
+3.  uuid.uuid3(namespace, name) -- 基于名字的MD5散列值
+通过计算名字和命名空间的MD5散列值得到，保证了同一命名空间中不同名字的唯一性， 
+和不同命名空间的唯一性，但同一命名空间的同一名字生成相同的uuid。
+4.  uuid.uuid4() -- 基于随机数
+由伪随机数得到，一定的重复概率，该概率可以计算出来。
+5.  uuid.uuid5() -- 基于名字的SHA-1散列值
+算法与uuid3相同，不同的是使用 Secure Hash Algorithm 1 算法
+
+
 从Finder中的目录就可以看出来，每个package实际上是一个目录（Directory),那么IDE是怎么识别它为package呢？没错，__init__.py的第一个作用就是package的标识，如果没该文件，该目录就不会认为是package。
 Python中的包和模块有两种导入方式：精确导入和模糊导入：
 精确导入：
