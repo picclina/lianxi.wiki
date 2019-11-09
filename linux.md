@@ -51,3 +51,17 @@ echo 1 > /proc/sys/vm/drop_caches
 jar -xvf catalina.jar
 
 
+value="0 */1 * * * ?"每分钟执行一次
+
+vi替换：
+全局替换
+:1,$s/2019-04/2018-05/g
+		%s/2019-04/2018-05/g
+
+
+删除路由：
+
+route delete 10.21.0.0 10.45.40.1
+route delete 10.22.0.0 10.45.40.1
+route delete 10.23.0.0 10.45.40.1
+route delete 10.24.0.0 10.45.40.1
