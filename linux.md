@@ -38,3 +38,16 @@ $ grep -E 'Dev.*Tech' employee.txt
 第二个例子：（两个pattern的顺序不是固定的，可以是乱序的）
 
 $ grep -E 'Manager.*Sales|Sales.*Manager' employee.txt  
+
+
+
+
+清内存：
+echo 1 > /proc/sys/vm/drop_caches
+
+未加固版本：在tomcat的bin目录下，执行version.sh脚本即可
+
+查看加固的tomcat版本：
+jar -xvf catalina.jar
+
+
