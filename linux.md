@@ -1,3 +1,23 @@
+1.抓包
+
+服务器抓包命令：
+
+抓包之前清一下缓存：（client.hms.gs.getJointParams有缓存就抓不到了）
+
+新进一个目录比较好
+
+先服务器抓包到文件中，vi进去查找需要的接口，注意不要多复制了（下面一行session容易误复制）
+
+tcpdump -s0 -i any -w a1.cap  host 10.31.9.111 -vv   && strings a1.cap > a1.txt  .......
+
+tcpdump -ni any port 8188 -s0 -A 
+
+strings a1.cap>a1.txt
+
+vi-->/client.hms.gs.getGameAuthSign
+
+
+
 使用项 -E
 grep -E 选项可以用来扩展选项为正则表达式。 如果使用了grep 命令的选项-E，则应该使用 | 来分割多个pattern，以此实现OR操作。
 grep -E 'pattern1|pattern2' filename
